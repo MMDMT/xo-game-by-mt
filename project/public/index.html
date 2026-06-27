@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+  <title>XO آنلاین | بازی دو نفره</title>
+  <meta name="description" content="بازی آنلاین دو نفره دوز (XO) با امکان ساخت اتاق و دعوت دوستان" />
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- پس‌زمینه گرادیانی متحرک -->
+  <div class="bg-aurora" aria-hidden="true">
+    <span class="orb orb-cyan"></span>
+    <span class="orb orb-pink"></span>
+    <span class="orb orb-violet"></span>
+  </div>
+
+  <div class="app-shell">
+
+    <!-- ===================== هدر ===================== -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="images/logo.svg" alt="" class="brand-mark" />
+        <span class="brand-name">XO<span class="brand-accent">.آنلاین</span></span>
+      </div>
+      <button id="soundToggleBtn" class="icon-btn" type="button" aria-label="فعال/غیرفعال کردن صدا" title="صدا">
+        <svg id="soundOnIcon" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-.77-3.29-2-4.27v8.54c1.23-.98 2-2.5 2-4.27zm2.5 0c0 2.6-1.39 4.86-3.5 6.07l1.02 1.7C19.06 18.1 21 15.3 21 12s-1.94-6.1-4.48-7.77l-1.02 1.7C17.61 7.14 19 9.4 19 12z"/></svg>
+        <svg id="soundOffIcon" viewBox="0 0 24 24" width="20" height="20" hidden><path fill="currentColor" d="M16.5 12c0-1.77-.77-3.29-2-4.27v2.74l2 2zm2.5 0c0-.83-.13-1.62-.36-2.36l-1.6 1.6c.06.25.1.5.1.76 0 1.77-.77 3.29-2 4.27v2.06c2.13-1.21 3.86-3.47 3.86-6.33zM3.27 3 2 4.27 7.73 10H3v4h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.32 2.63-.95 3.69-1.81L18.73 21 20 19.73 13.41 13.14 3.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>
+      </button>
+    </header>
+
+    <main class="screens">
+
+      <!-- ===================== صفحه ۱: ورود ===================== -->
+      <section class="screen active glass-card" id="screen-login" data-screen="login">
+        <h1 class="screen-title">به <span class="accent-cyan">XO</span> خوش آمدی</h1>
+        <p class="screen-sub">با یک دوست، همین حالا یک دور دوز آنلاین بازی کن.</p>
+
+        <form id="loginForm" class="form-stack" autocomplete="off">
+          <label class="field">
+            <span class="field-label">نام تو</span>
+            <input id="playerNameInput" name="playerName" type="text" maxlength="20" placeholder="مثلاً علی" required />
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">
+            <span>ادامه</span>
+          </button>
+        </form>
+
+        <div class="choice-row" id="loginChoices" hidden>
+          <button class="btn btn-glass" id="goCreateBtn" type="button">ساخت اتاق جدید</button>
+          <button class="btn btn-glass" id="goJoinBtn" type="button">ورود با کد اتاق</button>
+        </div>
+      </section>
+
+      <!-- ===================== صفحه ۲: ساخت اتاق ===================== -->
+      <section class="screen glass-card" id="screen-create" data-screen="create">
+        <button class="back-btn" data-back="login" type="button" aria-label="بازگشت">←</button>
+        <h2 class="screen-title">ساخت اتاق جدید</h2>
+        <p class="screen-sub">یک اتاق می‌سازیم؛ کد آن را برای دوستت بفرست تا به بازی بپیوندد.</p>
+        <button class="btn btn-primary btn-block" id="createRoomBtn" type="button">
+          <span class="btn-spinner" id="createSpinner" hidden></span>
+          <span id="createRoomBtnText">ساخت اتاق</span>
+        </button>
+      </section>
+
+      <!-- ===================== صفحه ۳: ورود به اتاق ===================== -->
+      <section class="screen glass-card" id="screen-join" data-screen="join">
+        <button class="back-btn" data-back="login" type="button" aria-label="بازگشت">←</button>
+        <h2 class="screen-title">ورود به اتاق</h2>
+        <p class="screen-sub">کد ۶ کاراکتری اتاق را که از دوستت گرفتی وارد کن.</p>
+        <form id="joinForm" class="form-stack" autocomplete="off">
+          <label class="field">
+            <span class="field-label">کد اتاق</span>
+            <input id="roomCodeInput" name="roomCode" type="text" maxlength="6" placeholder="مثلاً X7K2QF" class="code-input" required />
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">
+            <span>ورود به اتاق</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- ===================== صفحه ۴: انتظار بازیکن دوم ===================== -->
+      <section class="screen glass-card" id="screen-waiting" data-screen="waiting">
+        <button class="back-btn" id="waitingLeaveBtn" type="button" aria-label="ترک اتاق">←</button>
+        <div class="pulse-ring" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <h2 class="screen-title">در انتظار بازیکن دوم…</h2>
+        <p class="screen-sub">کد اتاق را برای دوستت ارسال کن:</p>
+
+        <div class="room-code-box">
+          <span class="room-code" id="roomCodeDisplay">------</span>
+          <button class="icon-btn copy-btn" id="copyCodeBtn" type="button" title="کپی کد">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+          </button>
+        </div>
+        <p class="copy-feedback" id="copyFeedback" hidden>کد کپی شد ✓</p>
+
+        <button class="btn btn-outline btn-block" id="leaveWaitingBtn" type="button">ترک اتاق</button>
+      </section>
+
+      <!-- ===================== صفحه ۵: بازی ===================== -->
+      <section class="screen glass-card screen-game" id="screen-game" data-screen="game">
+        <div class="game-header">
+          <div class="player-chip" id="chipX">
+            <span class="player-symbol symbol-x">X</span>
+            <span class="player-name" id="nameXDisplay">—</span>
+          </div>
+          <div class="vs-room">
+            <span class="room-tag">اتاق <strong id="roomCodeMini">------</strong></span>
+            <span class="turn-indicator" id="turnIndicator">نوبت X</span>
+          </div>
+          <div class="player-chip" id="chipO">
+            <span class="player-symbol symbol-o">O</span>
+            <span class="player-name" id="nameODisplay">—</span>
+          </div>
+        </div>
+
+        <div class="board" id="gameBoard" role="grid" aria-label="صفحه بازی دوز">
+          <button class="cell" data-index="0" type="button" role="gridcell"></button>
+          <button class="cell" data-index="1" type="button" role="gridcell"></button>
+          <button class="cell" data-index="2" type="button" role="gridcell"></button>
+          <button class="cell" data-index="3" type="button" role="gridcell"></button>
+          <button class="cell" data-index="4" type="button" role="gridcell"></button>
+          <button class="cell" data-index="5" type="button" role="gridcell"></button>
+          <button class="cell" data-index="6" type="button" role="gridcell"></button>
+          <button class="cell" data-index="7" type="button" role="gridcell"></button>
+          <button class="cell" data-index="8" type="button" role="gridcell"></button>
+        </div>
+
+        <button class="btn btn-outline btn-block" id="leaveGameBtn" type="button">ترک اتاق</button>
+      </section>
+
+      <!-- ===================== صفحه ۶: پایان بازی ===================== -->
+      <section class="screen glass-card" id="screen-gameover" data-screen="gameover">
+        <div class="result-icon" id="resultIcon">🏆</div>
+        <h2 class="screen-title" id="resultTitle">برنده شدی!</h2>
+        <p class="screen-sub" id="resultSub">تبریک، تو این دور را بردی.</p>
+
+        <div class="choice-row">
+          <button class="btn btn-primary btn-block" id="playAgainBtn" type="button">بازی مجدد</button>
+          <button class="btn btn-outline btn-block" id="leaveGameOverBtn" type="button">ترک اتاق</button>
+        </div>
+        <p class="waiting-note" id="restartWaitingNote" hidden>در انتظار تأیید حریف برای دور بعد…</p>
+      </section>
+
+    </main>
+
+    <!-- نوار پیام (خطاها / اطلاع‌رسانی) -->
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+    <footer class="app-footer">
+      <span>ساخته‌شده با ❤️ — Node.js · Express · Socket.IO</span>
+    </footer>
+  </div>
+
+  <!-- صداها -->
+  <audio id="sndClick" src="sounds/click.wav" preload="auto"></audio>
+  <audio id="sndWin" src="sounds/win.wav" preload="auto"></audio>
+  <audio id="sndLose" src="sounds/lose.wav" preload="auto"></audio>
+  <audio id="sndDraw" src="sounds/draw.wav" preload="auto"></audio>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

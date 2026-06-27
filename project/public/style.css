@@ -1,0 +1,754 @@
+/* ============================================================
+   XO Online — Dark Glassmorphism Theme
+   فونت فارسی: Vazirmatn | فونت لاتین: Outfit | کد اتاق: JetBrains Mono
+   ============================================================ */
+
+:root {
+  /* رنگ‌ها */
+  --bg-base: #0a0a16;
+  --bg-elevated: rgba(255, 255, 255, 0.055);
+  --bg-elevated-strong: rgba(255, 255, 255, 0.09);
+  --border-soft: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  --cyan: #2ee6c9;
+  --cyan-glow: rgba(46, 230, 201, 0.45);
+  --pink: #ff5c8a;
+  --pink-glow: rgba(255, 92, 138, 0.45);
+  --violet: #8b6bff;
+  --amber: #ffc15e;
+
+  --text-primary: #f4f3fb;
+  --text-secondary: #b6b3cc;
+  --text-muted: #7d7a99;
+
+  --gradient-primary: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 55%, var(--pink) 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #3ffbe0 0%, #9d80ff 55%, #ff7aa3 100%);
+
+  --radius-lg: 26px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --shadow-card: 0 24px 60px -20px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --font-fa: "Vazirmatn", sans-serif;
+  --font-display: "Outfit", "Vazirmatn", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-fa);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orb { animation-play-state: running; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ============================================================
+   پس‌زمینه Aurora متحرک
+   ============================================================ */
+.bg-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.orb-cyan {
+  width: 480px;
+  height: 480px;
+  background: var(--cyan);
+  top: -120px;
+  left: -100px;
+  animation: float-a 18s ease-in-out infinite;
+}
+
+.orb-pink {
+  width: 420px;
+  height: 420px;
+  background: var(--pink);
+  bottom: -140px;
+  right: -80px;
+  animation: float-b 22s ease-in-out infinite;
+}
+
+.orb-violet {
+  width: 380px;
+  height: 380px;
+  background: var(--violet);
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: float-c 26s ease-in-out infinite;
+  opacity: 0.35;
+}
+
+@keyframes float-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, 80px) scale(1.15); }
+}
+@keyframes float-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-70px, -50px) scale(1.1); }
+}
+@keyframes float-c {
+  0%, 100% { transform: translate(-50%, 0) scale(1); }
+  50% { transform: translate(-40%, 40px) scale(1.2); }
+}
+
+/* ============================================================
+   ساختار کلی
+   ============================================================ */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 18px 32px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4px 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+}
+
+.brand-accent {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-bounce), background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.icon-btn:hover {
+  color: var(--cyan);
+  border-color: var(--cyan-glow);
+  transform: scale(1.08);
+  background: var(--bg-elevated-strong);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.screens {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================
+   کارت شیشه‌ای (Glassmorphism)
+   ============================================================ */
+.glass-card {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: var(--shadow-card);
+  padding: 34px 28px;
+  position: relative;
+}
+
+.screen {
+  display: none;
+  animation: screen-in 0.5s var(--ease-smooth);
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.screen-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.7rem;
+  margin: 6px 0 8px;
+  text-align: center;
+}
+
+.accent-cyan {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.screen-sub {
+  color: var(--text-secondary);
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 0 auto 26px;
+  max-width: 360px;
+}
+
+.back-btn {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-elevated-strong);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s var(--ease-bounce);
+}
+.back-btn:hover { background: rgba(255,255,255,0.15); transform: translateX(3px); }
+
+/* ============================================================
+   فرم‌ها
+   ============================================================ */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  padding-inline-start: 4px;
+}
+
+input[type="text"] {
+  font-family: var(--font-fa);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  font-size: 1rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+input[type="text"]::placeholder {
+  color: var(--text-muted);
+}
+
+input[type="text"]:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 4px var(--cyan-glow);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.code-input {
+  font-family: var(--font-mono);
+  text-align: center;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+}
+
+/* ============================================================
+   دکمه‌ها
+   ============================================================ */
+.btn {
+  font-family: var(--font-fa);
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  padding: 14px 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s var(--ease-bounce), box-shadow 0.25s, filter 0.25s, background 0.3s;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.25);
+  opacity: 0;
+  transform: scale(0.4);
+  border-radius: inherit;
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.btn:active::after {
+  opacity: 1;
+  transform: scale(1);
+  transition: 0s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: #0a0a16;
+  box-shadow: 0 12px 30px -8px var(--cyan-glow);
+}
+
+.btn-primary:hover {
+  background: var(--gradient-primary-hover);
+  box-shadow: 0 16px 36px -6px var(--cyan-glow);
+}
+
+.btn-glass {
+  background: var(--bg-elevated-strong);
+  color: var(--text-primary);
+  border: 1px solid var(--border-soft);
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--border-strong);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-soft);
+}
+
+.btn-outline:hover {
+  color: var(--pink);
+  border-color: var(--pink-glow);
+  background: rgba(255, 92, 138, 0.06);
+}
+
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(10, 10, 22, 0.3);
+  border-top-color: #0a0a16;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.choice-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+/* ============================================================
+   صفحه انتظار
+   ============================================================ */
+.pulse-ring {
+  width: 84px;
+  height: 84px;
+  margin: 4px auto 22px;
+  position: relative;
+}
+
+.pulse-ring span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px solid var(--cyan);
+  opacity: 0;
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+.pulse-ring span:nth-child(2) { animation-delay: 0.8s; border-color: var(--violet); }
+.pulse-ring span:nth-child(3) { animation-delay: 1.6s; border-color: var(--pink); }
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.room-code-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 10px;
+}
+
+.room-code {
+  font-family: var(--font-mono);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 8px;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.copy-btn {
+  flex-shrink: 0;
+}
+
+.copy-feedback {
+  text-align: center;
+  color: var(--cyan);
+  font-size: 0.85rem;
+  margin: 0 0 20px;
+  animation: fade-up 0.3s var(--ease-smooth);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   صفحه بازی
+   ============================================================ */
+.screen-game {
+  padding: 26px 22px;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  gap: 8px;
+}
+
+.player-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid transparent;
+  min-width: 84px;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+
+.player-chip.is-turn {
+  border-color: var(--cyan-glow);
+  background: rgba(46, 230, 201, 0.08);
+  transform: translateY(-2px);
+}
+
+#chipO.is-turn {
+  border-color: var(--pink-glow);
+  background: rgba(255, 92, 138, 0.08);
+}
+
+.player-symbol {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.symbol-x {
+  color: var(--cyan);
+  background: rgba(46, 230, 201, 0.12);
+}
+
+.symbol-o {
+  color: var(--pink);
+  background: rgba(255, 92, 138, 0.12);
+}
+
+.player-name {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  max-width: 90px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vs-room {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.room-tag {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.room-tag strong {
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+.turn-indicator {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bg-elevated-strong);
+  border: 1px solid var(--border-soft);
+  white-space: nowrap;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 24px;
+  max-width: 360px;
+}
+
+.cell {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 8vw, 2.6rem);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background 0.2s, border-color 0.2s, transform 0.15s var(--ease-bounce);
+  user-select: none;
+}
+
+.cell:not(.filled):not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell.filled {
+  cursor: default;
+  animation: pop-in 0.28s var(--ease-bounce);
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.cell.mark-x { color: var(--cyan); text-shadow: 0 0 18px var(--cyan-glow); }
+.cell.mark-o { color: var(--pink); text-shadow: 0 0 18px var(--pink-glow); }
+
+.cell.win-cell {
+  background: rgba(46, 230, 201, 0.16);
+  border-color: var(--cyan);
+  animation: win-pulse 1s ease-in-out infinite;
+}
+
+@keyframes win-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--cyan-glow); }
+  50% { box-shadow: 0 0 0 8px transparent; }
+}
+
+/* ============================================================
+   صفحه پایان بازی
+   ============================================================ */
+.result-icon {
+  font-size: 3.4rem;
+  text-align: center;
+  margin-bottom: 4px;
+  animation: result-bounce 0.6s var(--ease-bounce);
+}
+
+@keyframes result-bounce {
+  0% { transform: scale(0.3) rotate(-15deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.waiting-note {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 16px;
+}
+
+/* ============================================================
+   Toast
+   ============================================================ */
+.toast-stack {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(90vw, 380px);
+  pointer-events: none;
+}
+
+.toast {
+  background: rgba(20, 18, 36, 0.92);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 0.88rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.6);
+  animation: toast-in 0.35s var(--ease-bounce), toast-out 0.3s ease forwards 3.2s;
+  text-align: center;
+}
+
+.toast.toast-error {
+  border-color: var(--pink-glow);
+  color: #ffd9e4;
+}
+
+.toast.toast-info {
+  border-color: var(--cyan-glow);
+  color: #d9fff5;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toast-out {
+  to { opacity: 0; transform: translateY(-8px) scale(0.96); }
+}
+
+/* ============================================================
+   فوتر
+   ============================================================ */
+.app-footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  padding-top: 24px;
+  font-family: var(--font-mono);
+  direction: ltr;
+}
+
+/* ============================================================
+   ریسپانسیو
+   ============================================================ */
+@media (max-width: 420px) {
+  .glass-card { padding: 26px 18px; border-radius: 20px; }
+  .screen-title { font-size: 1.45rem; }
+  .player-name { max-width: 60px; }
+  .room-code { font-size: 1.35rem; letter-spacing: 5px; }
+}
+
+@media (min-width: 760px) {
+  .app-shell { max-width: 620px; }
+  .glass-card { padding: 44px 46px; }
+}
